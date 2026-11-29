@@ -1,0 +1,127 @@
+{
+  "name": "top_source_ips (Elasticsearch)",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "failed_only",
+              "type": "boolean"
+            },
+            {
+              "name": "start_time"
+            },
+            {
+              "name": "end_time"
+            },
+            {
+              "name": "limit",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "id": "af1729eb-7b18-42d5-83ce-67f987240c34",
+      "name": "Inputs",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const failedOnly = $('Build Query').first().json.failedOnly;\nconst buckets = $input.first().json.aggregations.by_ip.buckets;\nreturn [{ json: { failed_only: failedOnly, results: buckets.map(b => ({ src_ip: b.key, count: b.doc_count })) } }];"
+      },
+      "id": "dca8219c-bf03-49ab-934d-bb7419c252e1",
+      "name": "Compute Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        704,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://elasticsearch:9200/siem_logs/_search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "a34a8458-d317-4788-9099-7ce34afa5308",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $input.first().json || {};\nconst has = v => v !== undefined && v !== null && String(v).trim() !== '';\nconst failedOnly = p.failed_only === true || String(p.failed_only).toLowerCase() === 'true';\nconst filter = [];\nif (failedOnly) filter.push({ term: { event_type: 'authentication_failed' } });\nconst range = {};\nif (has(p.start_time)) range.gte = p.start_time;\nif (has(p.end_time)) range.lte = p.end_time;\nif (Object.keys(range).length) filter.push({ range: { timestamp: range } });\nconst limit = has(p.limit) ? Number(p.limit) : 10;\nreturn [{ json: { failedOnly, body: { size: 0, query: { bool: { filter } },\n  aggs: { by_ip: { terms: { field: 'src_ip', size: limit } } } } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2eb56707-2566-470c-b08a-956a2a95694f",
+      "name": "Build Query"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Inputs": {
+      "main": [
+        [
+          {
+            "node": "Build Query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Compute Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Query": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ff6e2efb-ff42-4d38-971e-55e3c13815ba",
+  "meta": {
+    "instanceId": "bbf7336c89c9a1bd24ba0b91c780d29e236d0e2a027766a36ec1c48d73c13707"
+  },
+  "nodeGroups": [],
+  "id": "U7E8U9W4fK7s2KOg",
+  "tags": []
+}

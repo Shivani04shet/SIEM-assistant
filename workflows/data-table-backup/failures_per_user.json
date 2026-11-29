@@ -1,0 +1,107 @@
+{
+  "name": "failures_per_user",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "start_time"
+            },
+            {
+              "name": "end_time"
+            },
+            {
+              "name": "host"
+            },
+            {
+              "name": "limit",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "id": "07f513c5-32c3-4c16-9dd8-ea39bddcbdab",
+      "name": "Inputs",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "x9uhPrUwGRT3EkGE",
+          "mode": "list",
+          "cachedResultName": "siem_logs",
+          "cachedResultUrl": "/projects/5aXevZJaGeJaVHsI/datatables/x9uhPrUwGRT3EkGE"
+        },
+        "returnAll": true
+      },
+      "id": "590260f5-b7b0-4c93-a28a-b59a50ce177b",
+      "name": "Read SIEM Logs",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $('Inputs').first().json || {};\nconst rows = $input.all().map(i => i.json).filter(r => r && r.timestamp);\nconst ts = v => new Date(v).getTime();\nconst has = v => v !== undefined && v !== null && String(v).trim() !== '';\nconst startMs = has(p.start_time) ? ts(p.start_time) : null;\nconst endMs = has(p.end_time) ? ts(p.end_time) : null;\nconst inRange = r => { const t = ts(r.timestamp); return (startMs === null || t >= startMs) && (endMs === null || t <= endMs); };\nconst clean = r => ({ timestamp: new Date(r.timestamp).toISOString(), event_type: r.event_type, user: r.user, host: r.host, src_ip: r.src_ip, status: r.status, message: r.message });\nconst limit = has(p.limit) ? Number(p.limit) : 20;\nconst agg = {};\nfor (const r of rows) {\n  if (r.event_type !== 'authentication_failed' || !inRange(r)) continue;\n  if (has(p.host) && String(r.host).toLowerCase() !== String(p.host).trim().toLowerCase()) continue;\n  const a = agg[r.user] || (agg[r.user] = { user: r.user, failures: 0, ips: new Set() });\n  a.failures++; a.ips.add(r.src_ip);\n}\nconst results = Object.values(agg).map(a => ({ user: a.user, failures: a.failures, distinct_src_ips: a.ips.size, src_ips: [...a.ips] })).sort((a, b) => b.failures - a.failures).slice(0, limit);\nreturn [{ json: { results } }];\n"
+      },
+      "id": "9ef0ca40-5b48-4227-899e-30446d63ade8",
+      "name": "Compute Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Inputs": {
+      "main": [
+        [
+          {
+            "node": "Read SIEM Logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read SIEM Logs": {
+      "main": [
+        [
+          {
+            "node": "Compute Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5533e457-faf9-4a1f-a514-9a5cf07fd116",
+  "meta": {
+    "instanceId": "bbf7336c89c9a1bd24ba0b91c780d29e236d0e2a027766a36ec1c48d73c13707"
+  },
+  "nodeGroups": [],
+  "id": "WoFQ4RUMhbZvoToz",
+  "tags": []
+}

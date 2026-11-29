@@ -1,0 +1,126 @@
+{
+  "name": "failures_per_user (Elasticsearch)",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "start_time"
+            },
+            {
+              "name": "end_time"
+            },
+            {
+              "name": "host"
+            },
+            {
+              "name": "limit",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "id": "af2a2fae-44e3-47a0-b1e6-6d4f18235cff",
+      "name": "Inputs",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $('Inputs').first().json || {};\nconst rows = $input.all().map(i => i.json).filter(r => r && r.timestamp);\nconst ts = v => new Date(v).getTime();\nconst has = v => v !== undefined && v !== null && String(v).trim() !== '';\nconst startMs = has(p.start_time) ? ts(p.start_time) : null;\nconst endMs = has(p.end_time) ? ts(p.end_time) : null;\nconst inRange = r => { const t = ts(r.timestamp); return (startMs === null || t >= startMs) && (endMs === null || t <= endMs); };\nconst clean = r => ({ timestamp: new Date(r.timestamp).toISOString(), event_type: r.event_type, user: r.user, host: r.host, src_ip: r.src_ip, status: r.status, message: r.message });\nconst limit = has(p.limit) ? Number(p.limit) : 20;\nconst agg = {};\nfor (const r of rows) {\n  if (r.event_type !== 'authentication_failed' || !inRange(r)) continue;\n  if (has(p.host) && String(r.host).toLowerCase() !== String(p.host).trim().toLowerCase()) continue;\n  const a = agg[r.user] || (agg[r.user] = { user: r.user, failures: 0, ips: new Set() });\n  a.failures++; a.ips.add(r.src_ip);\n}\nconst results = Object.values(agg).map(a => ({ user: a.user, failures: a.failures, distinct_src_ips: a.ips.size, src_ips: [...a.ips] })).sort((a, b) => b.failures - a.failures).slice(0, limit);\nreturn [{ json: { results } }];\n"
+      },
+      "id": "1e7215a4-f3fa-4c10-a8ec-140446e95736",
+      "name": "Compute Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://elasticsearch:9200/siem_logs/_search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"size\":1000,\"query\":{\"match_all\":{}}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a951531f-aaeb-4904-80cb-b13efc7cb0f0",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.first().json.hits.hits.map(h => ({ json: h._source }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "fee2593d-2668-43f7-be20-c2959faa5fba",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Inputs": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Compute Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d37da0e6-4060-4b1d-84dd-c227dfcc5980",
+  "meta": {
+    "instanceId": "bbf7336c89c9a1bd24ba0b91c780d29e236d0e2a027766a36ec1c48d73c13707"
+  },
+  "nodeGroups": [],
+  "id": "g3T7HVkCxdWzoWUo",
+  "tags": []
+}

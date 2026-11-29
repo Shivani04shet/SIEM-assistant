@@ -1,0 +1,135 @@
+{
+  "name": "search_events (Elasticsearch)",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "start_time"
+            },
+            {
+              "name": "end_time"
+            },
+            {
+              "name": "host"
+            },
+            {
+              "name": "limit",
+              "type": "number"
+            },
+            {
+              "name": "event_type"
+            },
+            {
+              "name": "user"
+            },
+            {
+              "name": "src_ip"
+            }
+          ]
+        }
+      },
+      "id": "d667b9a5-853d-4981-b662-7cbf7aa831b1",
+      "name": "Inputs",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $('Inputs').first().json || {};\nconst rows = $input.all().map(i => i.json).filter(r => r && r.timestamp);\nconst has = v => v !== undefined && v !== null && String(v).trim() !== '';\nconst ts = v => new Date(v).getTime();\nconst eq = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();\nconst startMs = has(p.start_time) ? ts(p.start_time) : null;\nconst endMs = has(p.end_time) ? ts(p.end_time) : null;\nconst ip = p.src_ip || p.source_ip || p.ip;\nconst limit = has(p.limit) && Number(p.limit) > 0 ? Number(p.limit) : 100;\n\nconst matches = rows.filter(r => {\n  const t = ts(r.timestamp);\n  if (startMs !== null && t < startMs) return false;\n  if (endMs !== null && t > endMs) return false;\n  if (has(p.event_type) && !eq(r.event_type, p.event_type)) return false;\n  if (has(p.user) && !eq(r.user, p.user)) return false;\n  if (has(p.host) && !eq(r.host, p.host)) return false;\n  if (has(ip) && !eq(r.src_ip, ip)) return false;\n  return true;\n}).sort((a, b) => ts(a.timestamp) - ts(b.timestamp));\n\nconst by_event_type = {};\nfor (const r of matches) by_event_type[r.event_type] = (by_event_type[r.event_type] || 0) + 1;\n\nconst clean = r => ({ timestamp: new Date(r.timestamp).toISOString(), event_type: r.event_type, user: r.user, host: r.host, src_ip: r.src_ip, status: r.status, message: r.message });\nconst shown = matches.slice(-limit).map(clean);\n\nreturn [{ json: {\n  count: matches.length,\n  by_event_type,\n  first_timestamp: matches.length ? new Date(matches[0].timestamp).toISOString() : null,\n  last_timestamp: matches.length ? new Date(matches[matches.length - 1].timestamp).toISOString() : null,\n  returned: shown.length,\n  truncated: matches.length > shown.length,\n  events: shown\n} }];"
+      },
+      "id": "80eef70e-2d93-48f0-b51b-19a509b40bfd",
+      "name": "Compute Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://elasticsearch:9200/siem_logs/_search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"size\":1000,\"query\":{\"match_all\":{}}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2b42fceb-223a-4b8e-8dc4-7dad180fb24e",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.first().json.hits.hits.map(h => ({ json: h._source }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "bd549a4e-9ce7-4dd8-8e60-1706b0d64f86",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Inputs": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Compute Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "92af2384-1896-4198-8966-12d47249fed4",
+  "meta": {
+    "instanceId": "bbf7336c89c9a1bd24ba0b91c780d29e236d0e2a027766a36ec1c48d73c13707"
+  },
+  "nodeGroups": [],
+  "id": "hzCHvaG8OCb49FhL",
+  "tags": []
+}

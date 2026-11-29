@@ -1,0 +1,108 @@
+{
+  "name": "detect_bruteforce",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "threshold",
+              "type": "number"
+            },
+            {
+              "name": "window_minutes",
+              "type": "number"
+            },
+            {
+              "name": "start_time"
+            },
+            {
+              "name": "end_time"
+            }
+          ]
+        }
+      },
+      "id": "5f8c5c05-9402-4178-8baa-26c8188daf35",
+      "name": "Inputs",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "x9uhPrUwGRT3EkGE",
+          "mode": "list",
+          "cachedResultName": "siem_logs",
+          "cachedResultUrl": "/projects/5aXevZJaGeJaVHsI/datatables/x9uhPrUwGRT3EkGE"
+        },
+        "returnAll": true
+      },
+      "id": "8a130e43-0313-495e-b5ec-bc7151e0f2ed",
+      "name": "Read SIEM Logs",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $('Inputs').first().json || {};\nconst rows = $input.all().map(i => i.json).filter(r => r && r.timestamp);\nconst ts = v => new Date(v).getTime();\nconst has = v => v !== undefined && v !== null && String(v).trim() !== '';\nconst startMs = has(p.start_time) ? ts(p.start_time) : null;\nconst endMs = has(p.end_time) ? ts(p.end_time) : null;\nconst inRange = r => { const t = ts(r.timestamp); return (startMs === null || t >= startMs) && (endMs === null || t <= endMs); };\nconst clean = r => ({ timestamp: new Date(r.timestamp).toISOString(), event_type: r.event_type, user: r.user, host: r.host, src_ip: r.src_ip, status: r.status, message: r.message });\nconst threshold = has(p.threshold) ? Number(p.threshold) : 10;\nconst windowMs = (has(p.window_minutes) ? Number(p.window_minutes) : 10) * 60000;\nconst scoped = rows.filter(inRange);\nconst byIp = {};\nfor (const r of scoped) if (r.event_type === 'authentication_failed') (byIp[r.src_ip] = byIp[r.src_ip] || []).push(r);\nconst results = [];\nfor (const [ip, list] of Object.entries(byIp)) {\n  list.sort((a, b) => ts(a.timestamp) - ts(b.timestamp));\n  let best = null, j = 0;\n  for (let i = 0; i < list.length; i++) {\n    while (ts(list[i].timestamp) - ts(list[j].timestamp) > windowMs) j++;\n    const n = i - j + 1;\n    if (n >= threshold && (!best || n > best.n)) best = { n, s: j, e: i };\n  }\n  if (!best) continue;\n  const win = list.slice(best.s, best.e + 1);\n  const wStart = ts(win[0].timestamp);\n  const lastFail = ts(list[list.length - 1].timestamp);\n  const success = scoped.filter(r => r.src_ip === ip && r.event_type === 'authentication_success' && ts(r.timestamp) >= wStart).sort((a, b) => ts(a.timestamp) - ts(b.timestamp))[0] || null;\n  results.push({\n    src_ip: ip,\n    failures_in_window: best.n,\n    total_failures_from_ip: list.length,\n    window_start: new Date(wStart).toISOString(),\n    window_end: win[win.length - 1].timestamp ? new Date(win[win.length - 1].timestamp).toISOString() : null,\n    last_failure: new Date(lastFail).toISOString(),\n    targeted_users: [...new Set(win.map(r => r.user))],\n    hosts: [...new Set(win.map(r => r.host))],\n    followed_by_success: !!success,\n    success_event: success ? { timestamp: new Date(success.timestamp).toISOString(), user: success.user, host: success.host } : null,\n  });\n}\nresults.sort((a, b) => b.failures_in_window - a.failures_in_window);\nreturn [{ json: { threshold, window_minutes: windowMs / 60000, results } }];\n"
+      },
+      "id": "88124db5-16e6-44c2-8e5e-ae3238eb1389",
+      "name": "Compute Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Inputs": {
+      "main": [
+        [
+          {
+            "node": "Read SIEM Logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read SIEM Logs": {
+      "main": [
+        [
+          {
+            "node": "Compute Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5af07f21-02a9-4486-a785-10f505ef48b1",
+  "meta": {
+    "instanceId": "bbf7336c89c9a1bd24ba0b91c780d29e236d0e2a027766a36ec1c48d73c13707"
+  },
+  "nodeGroups": [],
+  "id": "q0ZgEaPT6zcYlWPZ",
+  "tags": []
+}

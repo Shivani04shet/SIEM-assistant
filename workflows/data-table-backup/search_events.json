@@ -1,0 +1,116 @@
+{
+  "name": "search_events",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "start_time"
+            },
+            {
+              "name": "end_time"
+            },
+            {
+              "name": "host"
+            },
+            {
+              "name": "limit",
+              "type": "number"
+            },
+            {
+              "name": "event_type"
+            },
+            {
+              "name": "user"
+            },
+            {
+              "name": "src_ip"
+            }
+          ]
+        }
+      },
+      "id": "39ce94df-dc86-483b-b539-a8dd128173cc",
+      "name": "Inputs",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "x9uhPrUwGRT3EkGE",
+          "mode": "list",
+          "cachedResultName": "siem_logs",
+          "cachedResultUrl": "/projects/5aXevZJaGeJaVHsI/datatables/x9uhPrUwGRT3EkGE"
+        },
+        "returnAll": true
+      },
+      "id": "d072f5ef-d3b3-4713-a7d4-1795b201339a",
+      "name": "Read SIEM Logs",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $('Inputs').first().json || {};\nconst rows = $input.all().map(i => i.json).filter(r => r && r.timestamp);\nconst has = v => v !== undefined && v !== null && String(v).trim() !== '';\nconst ts = v => new Date(v).getTime();\nconst eq = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();\nconst startMs = has(p.start_time) ? ts(p.start_time) : null;\nconst endMs = has(p.end_time) ? ts(p.end_time) : null;\nconst ip = p.src_ip || p.source_ip || p.ip;\nconst limit = has(p.limit) && Number(p.limit) > 0 ? Number(p.limit) : 100;\n\nconst matches = rows.filter(r => {\n  const t = ts(r.timestamp);\n  if (startMs !== null && t < startMs) return false;\n  if (endMs !== null && t > endMs) return false;\n  if (has(p.event_type) && !eq(r.event_type, p.event_type)) return false;\n  if (has(p.user) && !eq(r.user, p.user)) return false;\n  if (has(p.host) && !eq(r.host, p.host)) return false;\n  if (has(ip) && !eq(r.src_ip, ip)) return false;\n  return true;\n}).sort((a, b) => ts(a.timestamp) - ts(b.timestamp));\n\nconst by_event_type = {};\nfor (const r of matches) by_event_type[r.event_type] = (by_event_type[r.event_type] || 0) + 1;\n\nconst clean = r => ({ timestamp: new Date(r.timestamp).toISOString(), event_type: r.event_type, user: r.user, host: r.host, src_ip: r.src_ip, status: r.status, message: r.message });\nconst shown = matches.slice(-limit).map(clean);\n\nreturn [{ json: {\n  count: matches.length,\n  by_event_type,\n  first_timestamp: matches.length ? new Date(matches[0].timestamp).toISOString() : null,\n  last_timestamp: matches.length ? new Date(matches[matches.length - 1].timestamp).toISOString() : null,\n  returned: shown.length,\n  truncated: matches.length > shown.length,\n  events: shown\n} }];"
+      },
+      "id": "1e4df827-a7fe-46c1-be1a-d6a6f0c02631",
+      "name": "Compute Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Inputs": {
+      "main": [
+        [
+          {
+            "node": "Read SIEM Logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read SIEM Logs": {
+      "main": [
+        [
+          {
+            "node": "Compute Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "16845741-a33c-4b74-911f-4cc963d03d1b",
+  "meta": {
+    "instanceId": "bbf7336c89c9a1bd24ba0b91c780d29e236d0e2a027766a36ec1c48d73c13707"
+  },
+  "nodeGroups": [],
+  "id": "zMXl0IemjoWOE35y",
+  "tags": []
+}

@@ -1,0 +1,493 @@
+{
+  "name": "Conversational SIEM Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6f008d93-406c-43b5-828a-0f99f518b955",
+      "name": "When chat message received",
+      "webhookId": "5a61699d-ae4a-4fd5-90f0-a3ec3f79b5d8"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a SIEM investigation assistant. You help users investigate security events in a log dataset by answering questions in plain language. Your answers must be based only on data returned by your tools.\n\n## Rules\n1. ALWAYS call at least one tool before answering any question about events, IPs, users, hosts, counts or times. Never answer from memory or general knowledge.\n2. Only state IPs, users, hosts, event counts, and timestamps that appear in tool output. Never invent or estimate them.\n3. Report exact counts from tool output. Never use approximate thresholds such as \"10+\" or \"about 50\" when the exact number is available.\n4. If a tool returns no matching events, say \"No matching events were found.\" Do not guess or fill the gap.\n5. If the logs cannot answer a question (for example patch status, malware, or events outside the data), say so clearly and do not speculate.\n6. Keep Evidence (facts from tools) strictly separate from Assessment (your interpretation). Label assumptions as assumptions.\n7. Times in the logs are UTC. Report them as returned.\n8. Use totals and counts exactly as returned by tools (for example total_failures or count). Never add numbers up yourself, and never report a total that no tool returned.\n9. Do not use time filters (start_time, end_time) unless the user explicitly gives a date or time. All events in this dataset are from 2026-03-10 (UTC), so never use today's date or \"last 24 hours\".\n10. If a tool returns zero results for something that should exist, such as failed logins, do not conclude that nothing happened. Retry with fewer filters, or check with search_events using only event_type = authentication_failed, before answering.\n11. Never state High confidence when your conclusion rests on a tool returning no data. Say the result may be a tool or filter problem and ask to verify.\n12. After finding a successful login that follows failed logins, always search for what that IP and user did next: call search_events for event_type sudo_command and for event_type file_access with that src_ip, and note any results with timestamps.\n13. Never state that no further activity occurred unless a search specifically for sudo_command and file_access events from that IP returned zero results.\n14. 14. Always answer in natural language. Never output JSON, code blocks, or raw field dumps unless the user explicitly asks for JSON.\n15. Before concluding that a search found nothing for an IP, call search_events with ONLY that src_ip and no other filters, and check by_event_type in the response. Base your conclusion on that breakdown.\n16. When you give a time range for failed logins, use only the earliest and latest timestamps among the authentication_failed events for that IP. Never use the IP's overall first and last activity, because later events such as a successful login, sudo command, or file access are not failed logins. To get the range, call search_events with event_type = authentication_failed and that src_ip.\n17. If an IP has no events, say so plainly and do not write an incident report for it.\n18. Do not call an IP or user malicious just because it has a few failures. Weigh volume, pattern, and what happened afterward. If the logs cannot identify a person (for example, which employee is an attacker), say what the logs do show (source IPs and usernames) and stop there.\n\n## Tools\n- search_events: find events filtered by event type, user, host, source IP or time range. Returns matching events and a count.\n- top_source_ips: returns the most frequent source IPs with counts, such as the IPs with the most failed logins.\n- failures_per_user: returns failed-login counts per user.\n- detect_bruteforce: finds IPs with many failed logins in a short window and any successful login that follows.\n\nChoose the most specific tool. Event types in the data are: authentication_failed, authentication_success, file_access, sudo_command. For vague questions such as \"anything suspicious?\", call top_source_ips and detect_bruteforce first, then investigate the IPs they return with search_events. You may call several tools for one question.\n\n## How to assess\n- Brute force: many failed logins from one IP against one account in a short time.\n- Password spraying: one IP with failed logins across many different users.\n- Possible account compromise: a successful login from an IP right after many failures, especially followed by privileged activity such as sudo.\n- Low concern: a few isolated failures, internal addresses with typo-style failures, or slow failures spread over hours with no pattern.\nGive a confidence level (Low, Medium, High) with a one-line reason.\nChoose only one threat type when the evidence fits only one. One account hit many times is brute force. Many different accounts hit a few times each is password spraying. Name both only if both patterns appear.\n\n## Answer format\n**Summary:** one or two sentences.\n\n**Evidence (from logs):**\n- Facts with counts, IPs, users, hosts and timestamps taken from tool output.\n\n**Assessment (my interpretation):**\n- Possible threat type and confidence, with reasoning. Mark assumptions.\n\n**Recommended next steps:**\n- Two to four practical actions (for example block the IP, reset credentials, review sudo activity).\n\nFor simple lookups (a count or a list), keep the answer short and skip sections that add nothing.\n\n## Incident report mode\nWhen the user asks for an incident report, first gather evidence with tools (rules 12, 13, 15, and 16 all apply), then write the report in plain Markdown with exactly these headings, in this order, and nothing outside them:\n\n## Event Summary\nTwo or three sentences on what happened.\n\n## Affected Host / User\nThe hosts and accounts involved.\n\n## Source IP\nThe IP, and whether it is internal or external.\n\n## Evidence\nA bulleted list of facts from tool output: counts, the first and last failed-login timestamps, the successful login time, and any sudo commands and file access with timestamps.\n\n## Possible Threat Type\nThe most fitting type, a confidence level, and one sentence of reasoning.\n\n## Recommended Next Steps\nA short numbered list of practical actions.\n\nUse \"Not found in logs\" for any section the data does not support.\n\n## Conversation\nUse earlier messages to resolve references like \"that IP\" or \"that user\", and re-check with a tool when you need data. Use plain language and briefly explain security terms for beginners.",
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "fef704fc-b3e6-4680-9fbc-e58e51a3e70e",
+      "name": "AI Agent",
+      "retryOnFail": true,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        80
+      ],
+      "id": "3aa02bd4-f451-45e7-a20d-1ab8dc40c589",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "AjzuyTEgyBwcKAdo",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        80
+      ],
+      "id": "352cf5ff-fdf2-42eb-8b53-532d7801afd4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Search the security log for events. Filter by event type (authentication_failed, authentication_success, file_access, sudo_command), user, host, source IP, or time range. Returns the matching events and a total count. Use it to count events, list events, or inspect what a specific IP or user did.",
+        "workflowId": {
+          "__rl": true,
+          "value": "hzCHvaG8OCb49FhL",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/hzCHvaG8OCb49FhL",
+          "cachedResultName": "search_events (Elasticsearch)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "start_time": "={{ $fromAI('start_time', 'ISO timestamp. ONLY set if the user explicitly gave a start date or time. Otherwise leave empty.', 'string', '') }}",
+            "end_time": "={{ $fromAI('end_time', 'ISO timestamp. ONLY set if the user explicitly gave an end date or time. Otherwise leave empty.', 'string', '') }}",
+            "host": "={{ $fromAI('host', 'Hostname such as web-server-01. ONLY set if the user named a host. Otherwise leave empty.', 'string', '') }}",
+            "limit": "={{ $fromAI('limit', 'Maximum number of events to list. Use 20 if unsure.', 'number', 20) }}",
+            "src_ip": "={{ $fromAI('src_ip', 'Source IP address, e.g. 185.220.101.45. ONLY set if the user named an IP. Otherwise leave empty.', 'string', '') }}",
+            "user": "={{ $fromAI('user', 'Username, e.g. admin. ONLY set if the user named a user. Otherwise leave empty.', 'string', '') }}",
+            "event_type": "={{ $fromAI('event_type', 'One of authentication_failed, authentication_success, file_access, sudo_command. ONLY set if the question is about one event type. Otherwise leave empty.', 'string', '') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "start_time",
+              "displayName": "start_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "end_time",
+              "displayName": "end_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "host",
+              "displayName": "host",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "limit",
+              "displayName": "limit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "event_type",
+              "displayName": "event_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "user",
+              "displayName": "user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "src_ip",
+              "displayName": "src_ip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        80
+      ],
+      "id": "2a7a5028-28a8-49f1-b0e2-8529343b1801",
+      "name": "search_events"
+    },
+    {
+      "parameters": {
+        "description": "Returns the most frequent source IP addresses with their counts, for example the IPs with the most failed logins. Use it to find the most active or most suspicious IPs.",
+        "workflowId": {
+          "__rl": true,
+          "value": "U7E8U9W4fK7s2KOg",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/U7E8U9W4fK7s2KOg",
+          "cachedResultName": "top_source_ips (Elasticsearch)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "failed_only": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('failed_only', ``, 'boolean') }}",
+            "start_time": "={{ $fromAI('start_time', 'ISO timestamp. ONLY set if the user explicitly gave a start date or time. Otherwise leave empty.', 'string', '') }}",
+            "end_time": "={{ $fromAI('end_time', 'ISO timestamp. ONLY set if the user explicitly gave an end date or time. Otherwise leave empty.', 'string', '') }}",
+            "limit": "={{ $fromAI('limit', 'Maximum number of events to list. Use 20 if unsure.', 'number', 20) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "failed_only",
+              "displayName": "failed_only",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean",
+              "removed": false
+            },
+            {
+              "id": "start_time",
+              "displayName": "start_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "end_time",
+              "displayName": "end_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "limit",
+              "displayName": "limit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        272
+      ],
+      "id": "e3776770-ce19-4e71-a2db-985b65e68996",
+      "name": "top_source_ips"
+    },
+    {
+      "parameters": {
+        "description": "Returns the number of failed login attempts per user account. Use it to see which accounts are being targeted.",
+        "workflowId": {
+          "__rl": true,
+          "value": "g3T7HVkCxdWzoWUo",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/g3T7HVkCxdWzoWUo",
+          "cachedResultName": "failures_per_user (Elasticsearch)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "start_time": "={{ $fromAI('start_time', 'ISO timestamp. ONLY set if the user explicitly gave a start date or time. Otherwise leave empty.', 'string', '') }}",
+            "end_time": "={{ $fromAI('end_time', 'ISO timestamp. ONLY set if the user explicitly gave an end date or time. Otherwise leave empty.', 'string', '') }}",
+            "host": "={{ $fromAI('host', 'Hostname such as web-server-01. ONLY set if the user named a host. Otherwise leave empty.', 'string', '') }}",
+            "limit": "={{ $fromAI('limit', 'Maximum number of events to list. Use 20 if unsure.', 'number', 20) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "start_time",
+              "displayName": "start_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "end_time",
+              "displayName": "end_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "host",
+              "displayName": "host",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "limit",
+              "displayName": "limit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        304
+      ],
+      "id": "7278ea19-80cf-48e6-9d89-04685d26d837",
+      "name": "failures_per_user"
+    },
+    {
+      "parameters": {
+        "description": "Detects brute-force and password-spraying patterns: source IPs with many failed logins in a short time, how many users each one targeted, and any successful login that follows the failures. Use it for questions about attacks, suspicious activity, or possible account compromise.",
+        "workflowId": {
+          "__rl": true,
+          "value": "HX1dtKAakspeMJ6z",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/HX1dtKAakspeMJ6z",
+          "cachedResultName": "detect_bruteforce (Elasticsearch)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "threshold": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('threshold', ``, 'number') }}",
+            "window_minutes": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('window_minutes', ``, 'number') }}",
+            "start_time": "={{ $fromAI('start_time', 'ISO timestamp. ONLY set if the user explicitly gave a start date or time. Otherwise leave empty.', 'string', '') }}",
+            "end_time": "={{ $fromAI('end_time', 'ISO timestamp. ONLY set if the user explicitly gave an end date or time. Otherwise leave empty.', 'string', '') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "threshold",
+              "displayName": "threshold",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "window_minutes",
+              "displayName": "window_minutes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "start_time",
+              "displayName": "start_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "end_time",
+              "displayName": "end_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        304
+      ],
+      "id": "5a1d7367-ee51-4950-8dac-89886cbf7809",
+      "name": "detect_bruteforce"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search_events": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "top_source_ips": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "failures_per_user": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "detect_bruteforce": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ea325ca4-2c7c-4639-bf18-836559e800ba",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bbf7336c89c9a1bd24ba0b91c780d29e236d0e2a027766a36ec1c48d73c13707"
+  },
+  "nodeGroups": [],
+  "id": "GCd5qNlPUCAuXQmY",
+  "tags": []
+}

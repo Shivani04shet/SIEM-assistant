@@ -1,0 +1,127 @@
+{
+  "name": "detect_bruteforce (Elasticsearch)",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "threshold",
+              "type": "number"
+            },
+            {
+              "name": "window_minutes",
+              "type": "number"
+            },
+            {
+              "name": "start_time"
+            },
+            {
+              "name": "end_time"
+            }
+          ]
+        }
+      },
+      "id": "a7b63a3a-b4a0-477f-bd53-e0951d27bd93",
+      "name": "Inputs",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $('Inputs').first().json || {};\nconst rows = $input.all().map(i => i.json).filter(r => r && r.timestamp);\nconst ts = v => new Date(v).getTime();\nconst has = v => v !== undefined && v !== null && String(v).trim() !== '';\nconst startMs = has(p.start_time) ? ts(p.start_time) : null;\nconst endMs = has(p.end_time) ? ts(p.end_time) : null;\nconst inRange = r => { const t = ts(r.timestamp); return (startMs === null || t >= startMs) && (endMs === null || t <= endMs); };\nconst clean = r => ({ timestamp: new Date(r.timestamp).toISOString(), event_type: r.event_type, user: r.user, host: r.host, src_ip: r.src_ip, status: r.status, message: r.message });\nconst threshold = has(p.threshold) ? Number(p.threshold) : 10;\nconst windowMs = (has(p.window_minutes) ? Number(p.window_minutes) : 10) * 60000;\nconst scoped = rows.filter(inRange);\nconst byIp = {};\nfor (const r of scoped) if (r.event_type === 'authentication_failed') (byIp[r.src_ip] = byIp[r.src_ip] || []).push(r);\nconst results = [];\nfor (const [ip, list] of Object.entries(byIp)) {\n  list.sort((a, b) => ts(a.timestamp) - ts(b.timestamp));\n  let best = null, j = 0;\n  for (let i = 0; i < list.length; i++) {\n    while (ts(list[i].timestamp) - ts(list[j].timestamp) > windowMs) j++;\n    const n = i - j + 1;\n    if (n >= threshold && (!best || n > best.n)) best = { n, s: j, e: i };\n  }\n  if (!best) continue;\n  const win = list.slice(best.s, best.e + 1);\n  const wStart = ts(win[0].timestamp);\n  const lastFail = ts(list[list.length - 1].timestamp);\n  const success = scoped.filter(r => r.src_ip === ip && r.event_type === 'authentication_success' && ts(r.timestamp) >= wStart).sort((a, b) => ts(a.timestamp) - ts(b.timestamp))[0] || null;\n  results.push({\n    src_ip: ip,\n    failures_in_window: best.n,\n    total_failures_from_ip: list.length,\n    window_start: new Date(wStart).toISOString(),\n    window_end: win[win.length - 1].timestamp ? new Date(win[win.length - 1].timestamp).toISOString() : null,\n    last_failure: new Date(lastFail).toISOString(),\n    targeted_users: [...new Set(win.map(r => r.user))],\n    hosts: [...new Set(win.map(r => r.host))],\n    followed_by_success: !!success,\n    success_event: success ? { timestamp: new Date(success.timestamp).toISOString(), user: success.user, host: success.host } : null,\n  });\n}\nresults.sort((a, b) => b.failures_in_window - a.failures_in_window);\nreturn [{ json: { threshold, window_minutes: windowMs / 60000, results } }];\n"
+      },
+      "id": "41586775-1b6a-4fbd-8ff2-31b919b8da5c",
+      "name": "Compute Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://elasticsearch:9200/siem_logs/_search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"size\":1000,\"query\":{\"match_all\":{}}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5350c1a1-c154-4320-b390-39893764d051",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.first().json.hits.hits.map(h => ({ json: h._source }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "c418d46e-732e-428b-b8d4-b0a19c5ac1a2",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Inputs": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Compute Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a6376033-49fc-498c-9d41-d086aaf292bf",
+  "meta": {
+    "instanceId": "bbf7336c89c9a1bd24ba0b91c780d29e236d0e2a027766a36ec1c48d73c13707"
+  },
+  "nodeGroups": [],
+  "id": "HX1dtKAakspeMJ6z",
+  "tags": []
+}

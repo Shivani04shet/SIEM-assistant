@@ -1,0 +1,40 @@
+{
+  "total_events": 420,
+  "total_failed_logins": 117,
+  "top_5_ips_by_failed_logins": [
+    [
+      "185.220.101.45",
+      60
+    ],
+    [
+      "203.0.113.77",
+      16
+    ],
+    [
+      "198.51.100.23",
+      4
+    ],
+    [
+      "10.0.1.38",
+      3
+    ],
+    [
+      "10.0.1.10",
+      3
+    ]
+  ],
+  "brute_force_ips": [
+    "185.220.101.45"
+  ],
+  "password_spraying_ips": [
+    "203.0.113.77"
+  ],
+  "possible_compromise": {
+    "user": "admin",
+    "host": "web-server-01",
+    "src_ip": "185.220.101.45",
+    "success_time": "2026-03-10T11:17:20Z"
+  },
+  "failed_logins_for_admin": 62,
+  "failed_logins_on_db_server_01": 30
+}

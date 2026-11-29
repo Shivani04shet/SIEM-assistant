@@ -1,0 +1,55 @@
+# Production stack: Caddy (HTTPS) -> gateway (login + rate limit) -> n8n -> Elasticsearch.
+# Run on the server with:  docker compose -f docker-compose.prod.yml up -d
+# Only Caddy is exposed to the internet (ports 80/443). Everything else is internal or localhost-only.
+services:
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro   # copy Caddyfile.example to Caddyfile and set your domain
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - gateway
+
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    env_file: .env                             # set COOKIE_SECURE=true and TRUST_PROXY=true here
+    volumes:
+      - ./ui:/ui:ro
+    depends_on:
+      - n8n
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest      # pin to the version you run locally if you know it
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"                  # editor reachable only through an SSH tunnel
+    environment:
+      - GENERIC_TIMEZONE=Asia/Kolkata
+      - TZ=Asia/Kolkata
+      - N8N_SECURE_COOKIE=false                # editor is not public; keeps SSH-tunnel login working
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false           # acceptable only because it is not exposed; note in report
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "127.0.0.1:9200:9200"                  # localhost only, used by import_logs.py on the server
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+
+volumes:
+  n8n_data:
+  esdata:
+  caddy_data:
+  caddy_config:

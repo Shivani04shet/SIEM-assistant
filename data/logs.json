@@ -1,0 +1,3782 @@
+[
+  {
+    "timestamp": "2026-03-10T08:00:18Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.25",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.25 port 53788 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:01:32Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.14",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T08:04:11Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.16",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T08:04:25Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.39",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T08:15:40Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.15",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.15 port 53253 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:15:48Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.35",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.35 port 53492 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:20:36Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.38",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T08:20:53Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.23",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.23 port 50557 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:22:50Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.38",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 10.0.1.38 port 32614 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:23:05Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.38",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.38 port 53449 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:27:23Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.26",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for dave from 10.0.1.26 port 64807 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:27:37Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.36",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.36 port 36112 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:27:38Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.26",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.26 port 40317 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:31:03Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.37 port 34453 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:31:04Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.12",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T08:31:56Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.11",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T08:33:04Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.16",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 10.0.1.16 port 59800 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:33:06Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.35",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T08:33:19Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.16",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.16 port 36007 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:34:00Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.22",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for dave from 10.0.1.22 port 31280 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:34:15Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.22",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.22 port 54928 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:35:04Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.20",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T08:35:59Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.27",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T08:37:22Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.17",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T08:38:52Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.39",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.39 port 42964 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:40:27Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.14",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.14 port 49912 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:40:51Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.20",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T08:41:42Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.26",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T08:46:31Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.27",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T08:46:46Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.36",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.36 port 64911 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:47:28Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.11",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.11 port 44328 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:49:19Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.18",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T08:49:49Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.23",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.23 port 54421 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:50:06Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.16",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.16 port 59730 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:50:54Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for alice from 10.0.1.24 port 40090 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:51:09Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.24 port 62661 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:53:45Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.24 port 49625 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:54:06Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.35",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.35 port 32510 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:54:09Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.37",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T08:54:36Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.16",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T08:56:34Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.16",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.16 port 61600 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T08:57:38Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.30",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T08:58:06Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.36",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T08:59:10Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.25",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.25 port 51496 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:00:00Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "198.51.100.23",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for erin from 198.51.100.23 port 56098 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:00:02Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.14",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.14 port 45593 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:02:09Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.13",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.13 port 61891 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:06:05Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.12",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.12 port 45080 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:09:30Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for dave from 10.0.1.31 port 41405 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:09:42Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.10",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for erin from 10.0.1.10 port 31776 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:09:45Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.31 port 49723 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:09:57Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.10",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.10 port 35501 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:10:25Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.19",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T09:12:49Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.27",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T09:15:34Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.22",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T09:16:12Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.31",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T09:16:52Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.37",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T09:20:28Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for alice from 10.0.1.17 port 34772 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:20:28Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.39",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.39 port 59565 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:20:43Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.17 port 59846 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:22:23Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.13",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T09:25:29Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.24",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T09:35:55Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.35",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T09:35:57Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.27",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T09:36:44Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.24",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T09:39:07Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.30",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T09:43:59Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.31 port 57759 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:44:38Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.24 port 42025 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:47:44Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.14",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T09:48:37Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.34",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.34 port 64757 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:43Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.31 port 56632 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:58:10Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.18",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T09:59:46Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.25",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.25 port 33087 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T09:59:56Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.36",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T10:00:59Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.33",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T10:01:28Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.21",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.21 port 44915 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:01:44Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.22",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.22 port 34549 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:02:28Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.37",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T10:05:01Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.37 port 63695 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:05:01Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.28",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for erin from 10.0.1.28 port 47662 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:05:05Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.22",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.22 port 43826 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:05:16Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.28",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.28 port 32636 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:07:03Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.10",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T10:07:33Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.20",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T10:07:47Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.19",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for bob from 10.0.1.19 port 60737 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:08:02Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.19",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.19 port 42715 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:08:03Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.20",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T10:08:45Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.21",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.21 port 50885 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:09:58Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.16",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T10:12:52Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.22",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T10:13:01Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.16",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.16 port 43576 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:15:02Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.29",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.29 port 38272 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:17:37Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.37 port 35341 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:17:50Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.34",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.34 port 63724 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:17:53Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.36",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.36 port 62227 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:19:06Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.10",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T10:22:04Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.16",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.16 port 52118 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:24:26Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.33",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T10:24:31Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.15",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.15 port 34919 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:24:45Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.23",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for erin from 10.0.1.23 port 43182 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:24:50Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.23",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T10:25:00Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.23",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.23 port 50428 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:25:03Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.31",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T10:25:42Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.22",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T10:27:57Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.17 port 42621 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:29:48Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.27",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.27 port 38275 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:32:07Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for bob from 10.0.1.37 port 59041 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:32:22Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.37 port 36416 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:32:46Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.16",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.16 port 45473 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:33:52Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.32",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.32 port 47300 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:35:40Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.18",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.18 port 63643 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:38:04Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.10",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.10 port 58223 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:38:06Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.10",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for dave from 10.0.1.10 port 41263 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:38:21Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.10",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.10 port 60152 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:39:03Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.19",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T10:41:32Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.34",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T10:44:43Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.11",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for alice from 10.0.1.11 port 56320 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:44:58Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.11",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.11 port 57936 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:46:13Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.13",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.13 port 38890 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:47:13Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.21",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.21 port 64794 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:52:19Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.34",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T10:52:40Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.24",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T10:52:46Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.31",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T10:55:54Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.12",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.12 port 51311 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T10:56:01Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.18",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T10:56:30Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.14",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.14 port 60731 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:00:00Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "198.51.100.23",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for erin from 198.51.100.23 port 61024 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:00:51Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.38",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for alice from 10.0.1.38 port 41702 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:01:06Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.38",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.38 port 47397 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:03:03Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.31 port 43050 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:03:34Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.33",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.33 port 60630 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:05:06Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.23",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T11:05:35Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.15",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T11:05:37Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.36",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.36 port 49566 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:06:10Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.19",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T11:06:37Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for bob from 10.0.1.17 port 40154 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:06:52Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.17 port 35057 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:07:44Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.20",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.20 port 59736 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:09:37Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.31 port 63158 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:10:36Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.21",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.21 port 58716 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:10:55Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.11",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.11 port 54507 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:11:07Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.34",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for alice from 10.0.1.34 port 32638 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:11:22Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.34",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.34 port 32033 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:11:44Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.17 port 46775 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:00Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 48800 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:05Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 60962 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:10Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 39095 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:12Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.19",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.19 port 32464 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:15Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 60743 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:20Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 59399 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:25Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 30344 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:30Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 35192 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:35Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 31245 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:40Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 46772 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:45Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 44133 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:50Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 39798 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:12:55Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 64588 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:00Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 57738 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:05Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 37286 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:10Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 48881 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:15Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 45573 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:20Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 49736 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:25Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 37985 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:30Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 33129 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:35Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 45626 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:40Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 57513 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:45Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 59957 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:50Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 34116 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:13:55Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 37265 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:00Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 62756 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:05Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 31077 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:10Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 63775 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:15Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 45855 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:20Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 39409 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:25Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 49088 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:30Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 58130 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:35Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 30102 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:40Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 53122 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:45Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 45765 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:50Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 57300 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:14:55Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 42275 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:00Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 35610 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:05Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 64307 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:10Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 53632 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:15Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 34435 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:20Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 64475 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:25Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 63248 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:30Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 63267 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:35Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 31332 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:40Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 55588 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:45Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 60810 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:50Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 32853 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:15:55Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 55354 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:00Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 54464 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:05Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 46623 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:10Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 31064 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:15Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 53402 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:20Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 34427 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:25Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 52596 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:30Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 45802 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:35Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 36793 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:40Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 51791 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:45Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 38743 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:50Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 32905 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:16:55Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 185.220.101.45 port 53088 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:17:05Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.10",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T11:17:20Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for admin from 185.220.101.45 port 52187 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:18:05Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "sudo_command",
+    "status": "success",
+    "message": "admin : COMMAND=/bin/cat /etc/shadow"
+  },
+  {
+    "timestamp": "2026-03-10T11:18:44Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.22",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.22 port 52175 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:18:50Z",
+    "host": "web-server-01",
+    "user": "admin",
+    "src_ip": "185.220.101.45",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User admin accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T11:20:53Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.24 port 48466 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:21:17Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.28",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.28 port 54344 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:22:10Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.31 port 34679 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:24:42Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.17",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T11:27:32Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.37",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T11:27:35Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.30",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T11:28:01Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.19",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.19 port 58193 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:30:51Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.25",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for bob from 10.0.1.25 port 38273 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:31:06Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.25",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.25 port 62918 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:32:15Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 10.0.1.31 port 57467 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:32:30Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.31 port 40126 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:37:54Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.24",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T11:41:46Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.19",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.19 port 58173 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:44:30Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.31",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T11:45:10Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.33",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for bob from 10.0.1.33 port 56982 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:45:25Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.33",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.33 port 46263 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:46:20Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.16",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T11:46:34Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.36",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.36 port 56746 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:49:06Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.28",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.28 port 30425 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:52:10Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.17",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T11:53:04Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.21",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 10.0.1.21 port 61081 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:53:19Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.21",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.21 port 34399 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:55:56Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.29",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.29 port 35985 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:58:14Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.39",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.39 port 50516 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:58:19Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.13",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.13 port 42457 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T11:59:16Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.13",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.13 port 45682 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:01:14Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.19",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T12:01:28Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.26",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.26 port 41120 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:01:30Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.35",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.35 port 33681 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:01:47Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.23",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.23 port 33947 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:02:35Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.34",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T12:03:31Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.24 port 46203 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:03:52Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.21",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.21 port 54720 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:04:45Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.19",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.19 port 45945 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:04:49Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.28",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.28 port 63019 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:05:09Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.30",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T12:05:36Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.20",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T12:07:47Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.26",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T12:08:40Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.32",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.32 port 55098 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:11:50Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.24 port 30615 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:12:27Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.39",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T12:13:42Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for erin from 10.0.1.17 port 37953 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:13:57Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.17 port 59914 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:15:58Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.32",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.32 port 47841 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:16:21Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.20",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.20 port 33367 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:16:41Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.20",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.20 port 36855 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:17:53Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.27",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.27 port 42491 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:18:37Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.28",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for alice from 10.0.1.28 port 60476 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:18:52Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.28",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.28 port 46793 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:20:29Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.19",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T12:26:38Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.23",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.23 port 55484 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:26:49Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.32",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.32 port 62166 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:29:59Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.14",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T12:33:19Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.24 port 32612 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:36:01Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.38",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 10.0.1.38 port 33329 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:36:16Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.38",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.38 port 36048 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:37:42Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.21",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.21 port 44037 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:43:08Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.34",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.34 port 58969 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:47:14Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.33",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.33 port 40116 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:47:46Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.11",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.11 port 33590 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:48:58Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for erin from 10.0.1.37 port 37507 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:49:13Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.37 port 47486 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:49:54Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.36",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.36 port 61578 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T12:52:51Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.12",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T12:53:56Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.35",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T13:00:00Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "198.51.100.23",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for erin from 198.51.100.23 port 46601 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:03:32Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.16",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.16 port 56635 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:05:08Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.12",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.12 port 32772 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:06:19Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.12",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for alice from 10.0.1.12 port 39768 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:06:34Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.12",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.12 port 32361 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:06:45Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.23",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.23 port 57717 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:09:45Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.16",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T13:13:55Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.10",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 10.0.1.10 port 55939 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:14:10Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.10",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.10 port 47988 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:14:26Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.22",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T13:14:27Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.22",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for dave from 10.0.1.22 port 42997 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:14:41Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.35",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.35 port 56677 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:14:42Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.22",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.22 port 34980 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:16:31Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.12",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for bob from 10.0.1.12 port 51411 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:16:46Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.12",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.12 port 57230 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:18:15Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.39",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.39 port 55687 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:20:14Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.20",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T13:21:22Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.12",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T13:21:35Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.15",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.15 port 38307 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:22:19Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.37",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T13:23:21Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.13",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T13:24:58Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.39",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.39 port 38149 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:25:33Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.34",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T13:25:37Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.14",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.14 port 33261 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:25:43Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.22",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T13:25:55Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.36",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.36 port 44908 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:26:10Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.15",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.15 port 40848 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:27:20Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.37 port 57193 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:31:32Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.18",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.18 port 63577 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:32:35Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.10",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.10 port 50249 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:32:40Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.27",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T13:32:56Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.34",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.34 port 43829 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:33:11Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.30",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T13:34:35Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.23",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T13:35:52Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.22",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.22 port 32688 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:36:22Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.24 port 47589 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:38:15Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.31",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T13:38:26Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.25",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for bob from 10.0.1.25 port 39379 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:38:41Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.25",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.25 port 45216 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:38:57Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.39",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for bob from 10.0.1.39 port 40649 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:39:12Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.39",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.39 port 41603 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:40:00Z",
+    "host": "db-server-01",
+    "user": "root",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for root from 203.0.113.77 port 41474 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:40:19Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.33",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for alice from 10.0.1.33 port 63234 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:40:20Z",
+    "host": "db-server-01",
+    "user": "admin",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 203.0.113.77 port 60449 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:40:34Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.33",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.33 port 50269 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:40:40Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for alice from 203.0.113.77 port 61361 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:41:00Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for bob from 203.0.113.77 port 41945 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:41:20Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 203.0.113.77 port 38837 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:41:40Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for dave from 203.0.113.77 port 34135 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:42:00Z",
+    "host": "db-server-01",
+    "user": "oracle",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for oracle from 203.0.113.77 port 59994 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:42:17Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.24 port 48725 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:42:20Z",
+    "host": "db-server-01",
+    "user": "postgres",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for postgres from 203.0.113.77 port 32423 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:43:06Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.19",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T13:46:24Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.11",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.11 port 38573 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:47:40Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.18",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T13:47:56Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.33",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.33 port 58028 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:48:21Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.37 port 48634 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:49:12Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.33",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.33 port 44628 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:50:00Z",
+    "host": "db-server-01",
+    "user": "root",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for root from 203.0.113.77 port 49231 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:50:10Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.27",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 10.0.1.27 port 63810 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:50:20Z",
+    "host": "db-server-01",
+    "user": "admin",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for admin from 203.0.113.77 port 43211 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:50:25Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.27",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.27 port 38170 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:50:40Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for alice from 203.0.113.77 port 32870 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:51:00Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for bob from 203.0.113.77 port 43072 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:51:01Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.37 port 33295 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:51:04Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.18",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.18 port 47219 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:51:20Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 203.0.113.77 port 32746 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:51:40Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for dave from 203.0.113.77 port 50682 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:52:00Z",
+    "host": "db-server-01",
+    "user": "oracle",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for oracle from 203.0.113.77 port 50321 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:52:20Z",
+    "host": "db-server-01",
+    "user": "postgres",
+    "src_ip": "203.0.113.77",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for postgres from 203.0.113.77 port 63776 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:53:38Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.37 port 62125 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:54:34Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.14",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.14 port 32438 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T13:54:53Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.37",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T13:58:59Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.14",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T13:59:49Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.26",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T14:01:08Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.12",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T14:01:28Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.14",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.14 port 44267 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:01:51Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.11",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.11 port 50612 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:01:57Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.10",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.10 port 51856 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:04:12Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.22",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T14:04:44Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.39",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T14:08:04Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.24",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T14:08:45Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.13",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for dave from 10.0.1.13 port 46135 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:09:00Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.13",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.13 port 32604 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:10:46Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.35",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T14:12:21Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.15",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.15 port 55070 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:14:42Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.32",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for dave from 10.0.1.32 port 34816 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:14:57Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.32",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.32 port 35294 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:15:06Z",
+    "host": "app-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.21",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.21 port 51639 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:17:00Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.37",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.37 port 55211 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:26:17Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.15",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T14:26:27Z",
+    "host": "db-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.26",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T14:27:38Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.27",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.27 port 56738 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:30:06Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.30",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.30 port 46236 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:31:21Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.32",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.32 port 61621 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:33:40Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.24",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T14:33:51Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.23",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.23 port 45566 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:45:04Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.13",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T14:47:58Z",
+    "host": "app-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.38",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T14:49:51Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.29",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T14:50:07Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.17 port 63944 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:51:32Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.23",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.23 port 44008 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:54:24Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.20",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for dave from 10.0.1.20 port 44110 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:55:03Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.18",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T14:55:43Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.34",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 10.0.1.34 port 57627 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:55:58Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.34",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.34 port 46532 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:56:29Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.17",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T14:56:45Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.26",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T14:56:58Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.12",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.12 port 53526 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:58:14Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.31 port 40821 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T14:58:49Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.29",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T14:59:07Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.31",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T14:59:45Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.13",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.13 port 40365 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:00:00Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "198.51.100.23",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for erin from 198.51.100.23 port 32399 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:02:20Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.30",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T15:04:46Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.13",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T15:04:57Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.26",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.26 port 40620 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:09:07Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.30",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.30 port 58952 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:15:43Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.18",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T15:19:26Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.31",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T15:20:27Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.35",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.35 port 34934 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:23:20Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.11",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /opt/app/data.db"
+  },
+  {
+    "timestamp": "2026-03-10T15:24:06Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.12",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T15:26:07Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.14",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T15:30:31Z",
+    "host": "web-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.24",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.24 port 42293 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:31:27Z",
+    "host": "web-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.11",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.11 port 50159 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:34:23Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.12",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.12 port 36937 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:34:50Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.29",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User bob accessed /etc/app/config.yml"
+  },
+  {
+    "timestamp": "2026-03-10T15:35:20Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.29",
+    "event_type": "authentication_failed",
+    "status": "failure",
+    "message": "Failed password for carol from 10.0.1.29 port 64664 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:35:35Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.29",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.29 port 30512 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:35:48Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.27",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.27 port 38352 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:35:58Z",
+    "host": "web-server-01",
+    "user": "dave",
+    "src_ip": "10.0.1.10",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User dave accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T15:37:22Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.31 port 39738 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:38:40Z",
+    "host": "app-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.34",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T15:42:50Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.18",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/log/app.log"
+  },
+  {
+    "timestamp": "2026-03-10T15:44:22Z",
+    "host": "app-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.35",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for erin from 10.0.1.35 port 32691 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:46:02Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.17 port 53524 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:47:11Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.31",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.31 port 53506 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:48:26Z",
+    "host": "web-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.23",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User carol accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T15:50:16Z",
+    "host": "web-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.30",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.30 port 57666 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:50:36Z",
+    "host": "db-server-01",
+    "user": "erin",
+    "src_ip": "10.0.1.16",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User erin accessed /var/www/index.html"
+  },
+  {
+    "timestamp": "2026-03-10T15:52:12Z",
+    "host": "db-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.15",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for alice from 10.0.1.15 port 55586 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:54:05Z",
+    "host": "app-server-01",
+    "user": "alice",
+    "src_ip": "10.0.1.19",
+    "event_type": "file_access",
+    "status": "success",
+    "message": "User alice accessed /home/shared/report.xlsx"
+  },
+  {
+    "timestamp": "2026-03-10T15:55:25Z",
+    "host": "db-server-01",
+    "user": "carol",
+    "src_ip": "10.0.1.17",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for carol from 10.0.1.17 port 41018 ssh2"
+  },
+  {
+    "timestamp": "2026-03-10T15:59:53Z",
+    "host": "db-server-01",
+    "user": "bob",
+    "src_ip": "10.0.1.11",
+    "event_type": "authentication_success",
+    "status": "success",
+    "message": "Accepted password for bob from 10.0.1.11 port 35161 ssh2"
+  }
+]
