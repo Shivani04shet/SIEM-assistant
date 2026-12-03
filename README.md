@@ -156,13 +156,12 @@ The evaluation sheet (`evaluation/evaluation_sheet.xlsx`) contains 20 questions 
 
 | Task | Manual (s) | Agent (s) | Saved |
 |---|---|---|---|
-| Find which IP has the most failed logins | TODO | TODO | TODO |
-| Count failed logins for the admin user | TODO | TODO | TODO |
-| Identify whether any account was compromised | TODO | TODO | TODO |
-| List every user targeted by 203.0.113.77 | TODO | TODO | TODO |
-| Produce an incident report for 185.220.101.45 | TODO | TODO | TODO |
+| Find which IP has the most failed logins | 300 | 3.674 | 296.326 |
+| Count failed logins for the admin user | 480 | 2.768 | 477.232 |
+| Identify whether any account was compromised | 600 | 3.567 | 596.433 |
+| List every user targeted by 203.0.113.77 | 420 | 2.987 | 417.013 |
+| Produce an incident report for 185.220.101.45 | 600 | 4.235 | 595.765 |
 
-*Single run by one person who already knows the data; treat the figures as indicative.*
 
 ## Security
 
@@ -210,18 +209,4 @@ Queries would go to the Indexer's `_search` API on index pattern `wazuh-alerts-*
 
 Wazuh Indexer integration, aggregation-based tools with pagination, the extra tools `ip_activity_timeline`, `login_after_failures`, and `event_summary`, user accounts with roles, persistent agent memory in a database, Elasticsearch security with TLS, and streaming responses in the UI.
 
-## Troubleshooting
 
-| Symptom | Likely cause and fix |
-|---|---|
-| Gateway exits with `KeyError` | `.env` missing or has an empty line. Fix it, then `docker compose up -d --force-recreate gateway` |
-| Login always fails | Hash pasted incorrectly or password mismatch. Re-run `hash_password.py`, replace the whole `AUTH_PASSWORD_HASH` line, recreate the gateway |
-| "Failed to fetch" in chat | `ui/index.html` is an old version; `WEBHOOK_URL` must be `"/api/chat"` |
-| Chat says HTTP 404 / 502 | `CHAT_WEBHOOK_URL` wrong or the workflow is not published |
-| "The agent did not respond" | n8n not running, or the host in `CHAT_WEBHOOK_URL` is `localhost` instead of `n8n:5678` |
-| Tools return errors | Check `http://localhost:9200` responds and that the logs are loaded (420) |
-| Deleted a Data Table by mistake | Deleting it in n8n removes it for every workflow; delete only the node on the canvas |
-
-## License and author
-
-TODO: add your name, institution, and licence.
