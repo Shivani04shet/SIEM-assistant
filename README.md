@@ -2,13 +2,13 @@
 
 An AI assistant, built with **n8n**, that lets a security analyst investigate incidents by asking questions in plain English. The agent chooses suitable investigation tools, queries the log data in **Elasticsearch**, and answers with evidence. It can also write a structured incident report.
 
-> **Status:** working end to end locally (chat UI, login gateway, n8n agent, Elasticsearch backend). Wazuh integration is a design, not an implementation. See [Project status](#project-status).
+> **Status:** working end to end locally (chat UI, login gateway, n8n agent, Elasticsearch backend). Wazuh integration is a design, not an implementation. 
 
 ## Objectives
 
 1. Provide a conversational interface for asking security-investigation questions in natural language.
 2. Build an AI agent in n8n that understands queries and selects suitable investigation tools.
-3. Integrate with Wazuh or Elasticsearch APIs. *(Elasticsearch implemented; Wazuh designed, see [Wazuh design](#wazuh-integration-design).)*
+3. Integrate with  Elasticsearch APIs. 
 4. Generate structured threat reports with: event summary, affected host or user, source IP, evidence, possible threat type, and recommended next steps.
 
 ## How it works
