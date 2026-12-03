@@ -147,8 +147,8 @@ The evaluation sheet (`evaluation/evaluation_sheet.xlsx`) contains 20 questions 
 
 | Run | Backend | Pass | Partial | Fail |
 |---|---|---|---|---|
-| Run 1 | n8n Data Table | TODO / 20 | TODO | TODO |
-| Run 2 | Elasticsearch | TODO / 20 | TODO | TODO |
+| Run 1 | n8n Data Table | 19 / 20 | 1 | 0 |
+| Run 2 | Elasticsearch | 20 / 20 | 0 | 0 |
 
 **Notable finding (TODO: confirm in Run 2):** an early incident report for `185.220.101.45` stated the failed-login window as 11:12:00Z to 11:18:50Z, but the last failed login is at 11:16:55Z (11:18:50Z is the file-access event). It was addressed by a prompt rule that computes failure windows from failed events only.
 
